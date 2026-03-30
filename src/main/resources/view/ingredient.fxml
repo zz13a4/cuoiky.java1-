@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.IngredientController">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="🥘 QUẢN LÝ NGUYÊN LIỆU" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                <padding>
+                    <Insets top="15"/>
+                </padding>
+            </Label>
+            <Label fx:id="lblLowStockWarning" style="-fx-font-size: 14px; -fx-font-weight: bold;" wrapText="true" alignment="CENTER"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.65">
+            <items>
+                <!-- Left: Table -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <!-- Thanh công cụ -->
+                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                        <Button text="⚠️ Kiểm tra hàng sắp hết" onAction="#handleCheckAllLowStock" 
+                                style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        <Button text="📊 Xuất báo cáo" onAction="#handleExportReport" 
+                                style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    </HBox>
+                    
+                    <TableView fx:id="ingredientTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colCode" text="Mã NL" prefWidth="100"/>
+                            <TableColumn fx:id="colName" text="Tên nguyên liệu" prefWidth="150"/>
+                            <TableColumn fx:id="colUnit" text="ĐVT" prefWidth="60"/>
+                            <TableColumn fx:id="colQuantity" text="SL" prefWidth="80"/>
+                            <TableColumn fx:id="colMinQuantity" text="Định mức" prefWidth="80"/>
+                            <!-- Cột phần trăm tồn kho mới -->
+                            <TableColumn fx:id="colStockPercent" text="% Tồn kho" prefWidth="100"/>
+                            <!-- Cột trạng thái mới -->
+                            <TableColumn fx:id="colStockStatus" text="Trạng thái" prefWidth="100"/>
+                            <TableColumn fx:id="colPrice" text="Đơn giá" prefWidth="100"/>
+                            <TableColumn fx:id="colSupplier" text="Nhà cung cấp" prefWidth="120"/>
+                            <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                
+                <!-- Right: Form -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="THÔNG TIN NGUYÊN LIỆU" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Mã NL:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCode" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+                        
+                        <Label text="Tên NL:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtName" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Đơn vị:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtUnit" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="kg, lít, cái,..."/>
+                        
+                        <Label text="Số lượng:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtQuantity" GridPane.rowIndex="3" GridPane.columnIndex="1" text="0"/>
+                        
+                        <Label text="Định mức tối thiểu:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtMinQuantity" GridPane.rowIndex="4" GridPane.columnIndex="1" text="0"/>
+                        
+                        <Label text="Đơn giá:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPrice" GridPane.rowIndex="5" GridPane.columnIndex="1" text="0"/>
+                        
+                        <Label text="Nhà cung cấp:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtSupplier" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Trạng thái:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                        <CheckBox fx:id="chkStatus" text="Còn sử dụng" GridPane.rowIndex="7" GridPane.columnIndex="1" selected="true"/>
+                    </GridPane>
+                    
+                    <!-- Progress bar hiển thị phần trăm tồn kho -->
+                    <VBox spacing="5">
+                        <Label text="📊 Tỷ lệ tồn kho:" style="-fx-font-size: 12px; -fx-font-weight: bold;"/>
+                        <ProgressBar fx:id="stockProgressBar" prefWidth="250" progress="0.0"/>
+                        <Label fx:id="lblStockPercentDetail" style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                    </VBox>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <HBox spacing="10" alignment="CENTER" wrapText="true">
+                        <Button text="➕ Thêm" onAction="#handleAdd" style="-fx-background-color: #27ae60; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="💾 Lưu" onAction="#handleSave" style="-fx-background-color: #3498db; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🗑️ Xóa" onAction="#handleDelete" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="📦 Nhập kho" onAction="#handleImport" style="-fx-background-color: #f39c12; -fx-text-fill: white;" prefWidth="100"/>
+                        <Button text="🔄 Làm mới" onAction="#handleClear" prefWidth="80"/>
+                    </HBox>
+                    
+                    <!-- Thông báo thêm -->
+                    <Label text="💡 Gợi ý: Định mức tối thiểu là ngưỡng cảnh báo. Khi tồn kho dưới ngưỡng sẽ hiển thị cảnh báo đỏ" 
+                           style="-fx-font-size: 10px; -fx-text-fill: #95a5a6;" wrapText="true">
+                        <padding>
+                            <Insets top="5"/>
+                        </padding>
+                    </Label>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

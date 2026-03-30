@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.TableController">
+    
+    <top>
+        <Label text="🪑 QUẢN LÝ BÀN" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.6">
+            <items>
+                <!-- Left: Grid bàn -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="SƠ ĐỒ BÀN" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                        <GridPane fx:id="tableGrid" hgap="10" vgap="10" alignment="TOP_CENTER">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                        </GridPane>
+                    </ScrollPane>
+                    
+                    <HBox spacing="20" alignment="CENTER">
+                        <HBox spacing="5" alignment="CENTER">
+                            <Rectangle width="20" height="20" style="-fx-fill: #27ae60;" />
+                            <Label text="Trống"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER">
+                            <Rectangle width="20" height="20" style="-fx-fill: #e67e22;" />
+                            <Label text="Đang dùng"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER">
+                            <Rectangle width="20" height="20" style="-fx-fill: #3498db;" />
+                            <Label text="Đã đặt"/>
+                        </HBox>
+                        <HBox spacing="5" alignment="CENTER">
+                            <Rectangle width="20" height="20" style="-fx-fill: #95a5a6;" />
+                            <Label text="Bảo trì"/>
+                        </HBox>
+                    </HBox>
+                </VBox>
+                
+                <!-- Right: Danh sách và form -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="DANH SÁCH BÀN" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    
+                    <ListView fx:id="tableList" prefHeight="150" VBox.vgrow="ALWAYS"/>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <Label text="THÔNG TIN BÀN" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Số bàn:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTableNumber" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+                        
+                        <Label text="Sức chứa:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCapacity" GridPane.rowIndex="1" GridPane.columnIndex="1" text="4"/>
+                        
+                        <Label text="Trạng thái:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbStatus" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="150"/>
+                    </GridPane>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="➕ Thêm" onAction="#handleAdd" style="-fx-background-color: #27ae60; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="💾 Lưu" onAction="#handleSave" style="-fx-background-color: #3498db; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🗑️ Xóa" onAction="#handleDelete" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🔄 Làm mới" onAction="#handleClear" prefWidth="80"/>
+                    </HBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

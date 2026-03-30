@@ -1,0 +1,25 @@
+.menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 15;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+}
+
+.menu-item:hover {
+    -fx-background-color: #33FFFF;
+    -fx-text-fill: #2c3e50;
+}
+
+/* Giữ màu xanh đậm khi được nhấn */
+.menu-item-selected {
+    -fx-background-color: #0099FF !important;
+    -fx-text-fill: white !important;
+}
+
+.main-container {
+    -fx-background-color: #f5f6fa;
+}

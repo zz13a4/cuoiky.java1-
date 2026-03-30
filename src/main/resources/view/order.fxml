@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.OrderController">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="📋 GỌI MÓN" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                <BorderPane.margin>
+                    <Insets top="15" bottom="5"/>
+                </BorderPane.margin>
+            </Label>
+            <Label fx:id="lblWarningMessage" wrapText="true" alignment="CENTER" 
+                   style="-fx-font-size: 12px; -fx-padding: 5;" 
+                   maxWidth="600" visible="true"/>
+        </VBox>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.25, 0.55">
+            <items>
+                <!-- Left: Bàn -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="CHỌN BÀN" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;">
+                        <GridPane fx:id="tableGrid" hgap="10" vgap="10" alignment="TOP_CENTER">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                        </GridPane>
+                    </ScrollPane>
+                </VBox>
+                
+                <!-- Center: Sản phẩm -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="DANH MỤC SẢN PHẨM" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+                        <Label fx:id="lblInventoryStatus" style="-fx-font-size: 11px; -fx-padding: 2 8; -fx-background-radius: 10;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    
+                    <!-- SỬA: Dùng FlowPane thay vì HBox -->
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" 
+                                prefHeight="100" prefViewportHeight="100">
+                        <FlowPane fx:id="categoryPanel" hgap="10" vgap="10" alignment="CENTER_LEFT" 
+                                  style="-fx-background-color: transparent;">
+                            <padding>
+                                <Insets top="5" right="5" bottom="5" left="5"/>
+                            </padding>
+                        </FlowPane>
+                    </ScrollPane>
+                    
+                    <Label text="SẢN PHẨM" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e67e22;">
+                        <padding>
+                            <Insets top="10"/>
+                        </padding>
+                    </Label>
+                    
+                    <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                        <GridPane fx:id="productGrid" hgap="10" vgap="10" alignment="TOP_CENTER">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                        </GridPane>
+                    </ScrollPane>
+                </VBox>
+                
+                <!-- Right: Hóa đơn tạm -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="HÓA ĐƠN TẠM" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    
+                    <TableView fx:id="billTable" VBox.vgrow="ALWAYS" prefHeight="200">
+                        <columns>
+                            <TableColumn fx:id="colProduct" text="Sản phẩm" prefWidth="150"/>
+                            <TableColumn fx:id="colQuantity" text="SL" prefWidth="50"/>
+                            <TableColumn fx:id="colPrice" text="Đơn giá" prefWidth="80"/>
+                            <TableColumn fx:id="colTotal" text="Thành tiền" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="✏️ Sửa SL" onAction="#handleEditQuantity" style="-fx-background-color: #f39c12; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🗑️ Xóa" onAction="#handleDeleteProduct" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🔄 Chuyển bàn" onAction="#handleTransferTable" style="-fx-background-color: #9b59b6; -fx-text-fill: white;" prefWidth="100"/>
+                        <Button text="🔀 Gộp bàn" onAction="#handleMergeTables" style="-fx-background-color: #1abc9c; -fx-text-fill: white;" prefWidth="80"/>
+                    </HBox>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <VBox spacing="5">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <Label text="🎁 MÃ GIẢM GIÁ:" style="-fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cbPromotion" prefWidth="280" promptText="Chọn mã khuyến mãi có thể áp dụng"/>
+                        </HBox>
+                        <Label fx:id="lblPromotionInfo" text="✨ Đang tải danh sách khuyến mãi..." style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                    </VBox>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Tạm tính:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblSubtotal" text="0đ" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                        
+                        <Label text="Giảm giá:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <Label fx:id="lblDiscount" text="0đ" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+                        
+                        <Separator orientation="HORIZONTAL" GridPane.rowIndex="2" GridPane.columnSpan="2" GridPane.columnIndex="0">
+                            <GridPane.margin>
+                                <Insets top="5" bottom="5"/>
+                            </GridPane.margin>
+                        </Separator>
+                        
+                        <Label text="TỔNG CỘNG:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblTotal" text="0đ" GridPane.rowIndex="3" GridPane.columnIndex="1" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                    </GridPane>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="PTTT:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="cbPaymentMethod" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="150"/>
+                        
+                        <Label text="Khách hàng:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCustomerName" GridPane.rowIndex="1" GridPane.columnIndex="1" promptText="Khách lẻ"/>
+                        
+                        <Label text="SĐT:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCustomerPhone" GridPane.rowIndex="2" GridPane.columnIndex="1" promptText="Số điện thoại"/>
+                        
+                        <Label text="Ghi chú:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtNote" GridPane.rowIndex="3" GridPane.columnIndex="1" prefRowCount="2" promptText="Ghi chú thêm..."/>
+                    </GridPane>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="💳 THANH TOÁN" onAction="#handleCheckout" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" prefWidth="130" prefHeight="40"/>
+                        <Button text="❌ HỦY HĐ" onAction="#handleCancelBill" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px;" prefWidth="100" prefHeight="40"/>
+                    </HBox>
+                    
+                    <VBox spacing="3">
+                        <Label text="💡 Gợi ý: Chọn mã giảm giá từ danh sách để được ưu đãi" style="-fx-font-size: 10px; -fx-text-fill: #95a5a6;"/>
+                        <Label text="⚠️ Sản phẩm có nền đỏ là tạm hết do thiếu nguyên liệu" style="-fx-font-size: 10px; -fx-text-fill: #e74c3c;"/>
+                        <Label text="🔄 Hệ thống tự động kiểm tra tồn kho mỗi 30 giây" style="-fx-font-size: 10px; -fx-text-fill: #3498db;"/>
+                    </VBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="mainPane" prefHeight="768.0" prefWidth="1024.0" styleClass="main-container" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.MainController">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="20.0" style="-fx-background-color: #2c3e50; -fx-padding: 0 25 0 25;">
+         <children>
+            <Label text="☕ CAFE MANAGEMENT" textFill="WHITE">
+               <font><Font name="System Bold" size="24.0" /></font>
+            </Label>
+            
+            <Region HBox.hgrow="ALWAYS" />
+            
+            <VBox alignment="CENTER_RIGHT" spacing="5.0">
+               <children>
+                  <Label fx:id="welcomeLabel" text="Xin chào, Admin" textFill="WHITE">
+                     <font><Font name="System Bold" size="15.0" /></font>
+                  </Label>
+                  <Label fx:id="userRoleLabel" text="Vai trò: Quản trị viên" textFill="#bdc3c7">
+                     <font><Font name="System Italic" size="12.0" /></font>
+                  </Label>
+               </children>
+            </VBox>
+            
+            <Button onAction="#logout" style="-fx-background-color: #e74c3c; -fx-cursor: hand;" text="Đăng xuất" textFill="WHITE">
+               <font><Font name="System Bold" size="13.0" /></font>
+            </Button>
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox fx:id="menuVBox" prefWidth="220.0" spacing="8.0" style="-fx-background-color: #34495e;">
+         <padding><Insets bottom="20" left="10" right="10" top="20" /></padding>
+         <children>
+            <Button fx:id="btnOrder" maxWidth="Infinity" onAction="#showOrder" styleClass="menu-item" text="🛒 Gọi món" />
+            <Button fx:id="btnProduct" maxWidth="Infinity" onAction="#showProduct" styleClass="menu-item" text="📦 Sản phẩm" />
+            <Button fx:id="btnTable" maxWidth="Infinity" onAction="#showTable" styleClass="menu-item" text="🪑 Quản lý bàn" />
+            <Button fx:id="btnStatistics" maxWidth="Infinity" onAction="#showStatistics" styleClass="menu-item" text="📊 Thống kê" />
+            <Button fx:id="btnEmployee" maxWidth="Infinity" onAction="#showEmployee" styleClass="menu-item" text="👥 Nhân viên" />
+            <Button fx:id="btnIngredient" maxWidth="Infinity" onAction="#showIngredient" styleClass="menu-item" text="🍏 Nguyên liệu" />
+            <Button fx:id="btnPromotion" maxWidth="Infinity" onAction="#showPromotion" styleClass="menu-item" text="🎁 Khuyến mãi" />
+            <Button fx:id="btnHistory" maxWidth="Infinity" onAction="#showHistory" styleClass="menu-item" text="📜 Lịch sử HD" />
+         </children>
+      </VBox>
+   </left>
+   <center>
+      </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" prefHeight="35.0" style="-fx-background-color: #ecf0f1; -fx-padding: 0 20 0 0;">
+         <children>
+            <Label fx:id="currentDateLabel" text="Ngày: 17/03/2026" textFill="#7f8c8d">
+               <font><Font name="System Bold" size="12.0" /></font>
+            </Label>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

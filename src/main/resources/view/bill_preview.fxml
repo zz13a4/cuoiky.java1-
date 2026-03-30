@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.BillPreviewController">
+    
+    <top>
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="🧾 HÓA ĐƠN THANH TOÁN" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;">
+                <padding>
+                    <Insets top="15"/>
+                </padding>
+            </Label>
+            <Label text="QUÁN CAFE" style="-fx-font-size: 18px; -fx-text-fill: #e67e22;"/>
+            <Separator/>
+        </VBox>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: white;">
+            <VBox spacing="10" style="-fx-background-color: white;">
+                <padding>
+                    <Insets top="10" right="20" bottom="10" left="20"/>
+                </padding>
+                
+                <!-- Thông tin hóa đơn -->
+                <VBox spacing="5">
+                    <HBox spacing="20">
+                        <Label text="Mã hóa đơn:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblBillCode" style="-fx-text-fill: #2c3e50;"/>
+                    </HBox>
+                    <HBox spacing="20">
+                        <Label text="Bàn:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblTable"/>
+                    </HBox>
+                    <HBox spacing="20">
+                        <Label text="Nhân viên:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblStaff"/>
+                    </HBox>
+                    <HBox spacing="20">
+                        <Label text="Ngày:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblDate"/>
+                    </HBox>
+                    <HBox spacing="20">
+                        <Label text="Khách hàng:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblCustomer"/>
+                    </HBox>
+                    <HBox spacing="20" visible="false" fx:id="phoneBox">
+                        <Label text="SĐT:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblPhone"/>
+                    </HBox>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Bảng chi tiết sản phẩm -->
+                <TableView fx:id="detailTable" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colStt" text="STT" prefWidth="50"/>
+                        <TableColumn fx:id="colProductName" text="Tên sản phẩm" prefWidth="300"/>
+                        <TableColumn fx:id="colQuantity" text="SL" prefWidth="60"/>
+                        <TableColumn fx:id="colPrice" text="Đơn giá" prefWidth="120"/>
+                        <TableColumn fx:id="colTotal" text="Thành tiền" prefWidth="150"/>
+                    </columns>
+                </TableView>
+                
+                <Separator/>
+                
+                <!-- Thông tin tổng cộng -->
+                <VBox spacing="5" alignment="BOTTOM_RIGHT">
+                    <HBox spacing="20" alignment="CENTER_RIGHT">
+                        <Label text="Tạm tính:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblSubtotal" style="-fx-font-size: 14px; -fx-text-fill: #7f8c8d;"/>
+                    </HBox>
+                    <HBox spacing="20" alignment="CENTER_RIGHT" fx:id="discountBox" visible="false">
+                        <Label text="Giảm giá:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                        <Label fx:id="lblDiscount" style="-fx-font-size: 14px; -fx-text-fill: #27ae60;"/>
+                    </HBox>
+                    <HBox spacing="20" alignment="CENTER_RIGHT" fx:id="promoBox" visible="false">
+                        <Label text="Mã KM:" style="-fx-font-size: 12px;"/>
+                        <Label fx:id="lblPromoCode" style="-fx-font-size: 12px; -fx-text-fill: #3498db;"/>
+                    </HBox>
+                    <Separator prefWidth="300"/>
+                    <HBox spacing="20" alignment="CENTER_RIGHT">
+                        <Label text="TỔNG CỘNG:" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                        <Label fx:id="lblTotal" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #e74c3c;"/>
+                    </HBox>
+                    <HBox spacing="20" alignment="CENTER_RIGHT">
+                        <Label text="Phương thức:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="lblPaymentMethod"/>
+                    </HBox>
+                </VBox>
+                
+                <Separator/>
+                
+                <!-- Ghi chú -->
+                <VBox spacing="5" fx:id="noteBox" visible="false">
+                    <Label text="Ghi chú:" style="-fx-font-weight: bold;"/>
+                    <TextArea fx:id="txtNote" editable="false" wrapText="true" prefRowCount="2" style="-fx-background-color: #f8f9fa;"/>
+                </VBox>
+                
+                <!-- Lời cảm ơn -->
+                <VBox alignment="CENTER" spacing="5">
+                    <Separator/>
+                    <Label text="CẢM ƠN QUÝ KHÁCH!" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+                    <Label text="Hẹn gặp lại quý khách" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                    <Label text="=====================================" style="-fx-font-size: 10px;"/>
+                </VBox>
+                
+                <padding>
+                    <Insets bottom="20"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </center>
+    
+    <bottom>
+        <HBox spacing="20" alignment="CENTER" style="-fx-background-color: #ecf0f1; -fx-padding: 15;">
+            <Button text="🖨️ Xem hóa đơn" onAction="#handlePrint" 
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" 
+                    prefWidth="120" prefHeight="35"/>
+            <Button text="💾 Lưu file" onAction="#handleSavePDF" 
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" 
+                    prefWidth="120" prefHeight="35"/>
+            <Button text="📋 Sao chép" onAction="#handleCopy" 
+                    style="-fx-background-color: #9b59b6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" 
+                    prefWidth="120" prefHeight="35"/>
+            <Button text="✖️ Đóng" onAction="#handleClose" 
+                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px;" 
+                    prefWidth="100" prefHeight="35"/>
+        </HBox>
+    </bottom>
+</BorderPane>

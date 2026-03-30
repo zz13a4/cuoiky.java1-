@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.EmployeeController">
+    
+    <top>
+        <Label text="👥 QUẢN LÝ NHÂN VIÊN" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.6">
+            <items>
+                <!-- Left: Table -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <TableView fx:id="employeeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colUsername" text="Username" prefWidth="100"/>
+                            <TableColumn fx:id="colFullName" text="Họ tên" prefWidth="150"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+                            <TableColumn fx:id="colPhone" text="SĐT" prefWidth="100"/>
+                            <TableColumn fx:id="colRole" text="Vai trò" prefWidth="80"/>
+                            <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                
+                <!-- Right: Form -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="THÔNG TIN NHÂN VIÊN" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Username:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtUsername" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+                        
+                        <Label text="Password:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <PasswordField fx:id="txtPassword" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Họ tên:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtFullName" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Email:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtEmail" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        
+                        <Label text="SĐT:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPhone" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Địa chỉ:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtAddress" GridPane.rowIndex="5" GridPane.columnIndex="1" prefRowCount="3"/>
+                        
+                        <Label text="Vai trò:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbRole" GridPane.rowIndex="6" GridPane.columnIndex="1" prefWidth="150"/>
+                        
+                        <Label text="Trạng thái:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                        <CheckBox fx:id="chkStatus" text="Đang làm việc" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="➕ Thêm" onAction="#handleAdd" style="-fx-background-color: #27ae60; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="💾 Lưu" onAction="#handleSave" style="-fx-background-color: #3498db; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🗑️ Xóa" onAction="#handleDelete" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" prefWidth="80"/>
+                        <Button text="🔑 Reset MK" onAction="#handleResetPassword" style="-fx-background-color: #f39c12; -fx-text-fill: white;" prefWidth="100"/>
+                        <Button text="🔄 Làm mới" onAction="#handleClear" prefWidth="80"/>
+                    </HBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

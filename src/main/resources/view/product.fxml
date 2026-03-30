@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ProductController">
+    
+    <top>
+        <Label text="📦 QUẢN LÝ SẢN PHẨM" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <center>
+        <SplitPane dividerPositions="0.6">
+            <items>
+                <!-- Left: Table -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Tìm kiếm:"/>
+                        <TextField fx:id="txtSearch" promptText="Nhập tên sản phẩm..." HBox.hgrow="ALWAYS"/>
+                    </HBox>
+                    
+                    <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colCode" text="Mã SP" prefWidth="100"/>
+                            <TableColumn fx:id="colName" text="Tên sản phẩm" prefWidth="200"/>
+                            <TableColumn fx:id="colPrice" text="Giá bán" prefWidth="100"/>
+                            <TableColumn fx:id="colCategory" text="Danh mục" prefWidth="120"/>
+                            <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+                
+                <!-- Right: Form -->
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="THÔNG TIN SẢN PHẨM" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+                    
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="Mã SP:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCode" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+                        
+                        <Label text="Tên sản phẩm:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtName" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Giá bán:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtPrice" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Giá vốn:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCostPrice" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                        
+                        <Label text="Danh mục:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="cbCategory" GridPane.rowIndex="4" GridPane.columnIndex="1" prefWidth="200"/>
+                        
+                        <Label text="Mô tả:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                        <TextArea fx:id="txtDescription" GridPane.rowIndex="5" GridPane.columnIndex="1" prefRowCount="3"/>
+                        
+                        <Label text="Trạng thái:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                        <CheckBox fx:id="chkStatus" text="Đang bán" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                    </GridPane>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <!-- Phần hình ảnh được cải thiện -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Hình ảnh:" minWidth="60"/>
+                        <ImageView fx:id="productImage" fitHeight="150" fitWidth="150" preserveRatio="true" style="-fx-border-color: #bdc3c7; -fx-border-width: 1; -fx-border-radius: 5; -fx-background-color: #f8f9fa;"/>
+                        <VBox spacing="10" alignment="CENTER_LEFT">
+                            <Button fx:id="btnChooseImage" text="Chọn ảnh..." onAction="#handleChooseImage" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="120"/>
+                            <Label text="(Hỗ trợ: JPG, PNG, GIF)" style="-fx-text-fill: #7f8c8d; -fx-font-size: 10px;"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <Separator orientation="HORIZONTAL"/>
+                    
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="➕ Thêm" onAction="#handleAdd" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80" prefHeight="35"/>
+                        <Button text="✏️ Sửa" onAction="#handleEdit" style="-fx-background-color: #f39c12; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80" prefHeight="35"/>
+                        <Button text="💾 Lưu" onAction="#handleSave" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80" prefHeight="35"/>
+                        <Button text="🗑️ Xóa" onAction="#handleDelete" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80" prefHeight="35"/>
+                        <Button text="🔄 Làm mới" onAction="#handleClear" style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="100" prefHeight="35"/>
+                    </HBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

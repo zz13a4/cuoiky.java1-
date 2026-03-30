@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.StatisticsController">
+    
+    <top>
+        <Label text="📊 THỐNG KÊ DOANH THU" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" BorderPane.alignment="CENTER">
+            <VBox spacing="15">
+                <padding>
+                    <Insets top="10" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Filter Section -->
+                <HBox spacing="20" alignment="CENTER">
+                    <Label text="Từ ngày:" style="-fx-font-size: 14px;"/>
+                    <DatePicker fx:id="dpStartDate" prefWidth="150"/>
+                    
+                    <Label text="Đến ngày:" style="-fx-font-size: 14px;"/>
+                    <DatePicker fx:id="dpEndDate" prefWidth="150"/>
+                    
+                    <Button text="Xem" onAction="#handleView" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80" prefHeight="30"/>
+                    <Button text="Xuất Excel" onAction="#handleExport" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="100" prefHeight="30"/>
+                </HBox>
+                
+                <Separator orientation="HORIZONTAL"/>
+                
+                <!-- Summary Cards -->
+                <HBox spacing="30" alignment="CENTER">
+                    <VBox spacing="5" alignment="CENTER" style="-fx-background-color: #27ae60; -fx-padding: 15; -fx-background-radius: 10;">
+                        <Label text="Tổng doanh thu" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                        <Label fx:id="lblTotalRevenue" text="0đ" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    
+                    <VBox spacing="5" alignment="CENTER" style="-fx-background-color: #3498db; -fx-padding: 15; -fx-background-radius: 10;">
+                        <Label text="Số hóa đơn" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                        <Label fx:id="lblTotalBills" text="0" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    </VBox>
+                    
+                    <VBox spacing="5" alignment="CENTER" style="-fx-background-color: #e67e22; -fx-padding: 15; -fx-background-radius: 10;">
+                        <Label text="Trung bình/HĐ" style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                        <Label fx:id="lblAverageBill" text="0đ" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                    </VBox>
+                </HBox>
+                
+                <Separator orientation="HORIZONTAL"/>
+                
+                <!-- Revenue Chart -->
+                <VBox spacing="10">
+                    <Label text="BIỂU ĐỒ DOANH THU" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <BarChart fx:id="revenueChart" prefHeight="300">
+                        <xAxis>
+                            <CategoryAxis fx:id="xAxis" label="Ngày"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="yAxis" label="Doanh thu (VNĐ)"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+                
+                <Separator orientation="HORIZONTAL"/>
+                
+                <!-- Top Products and Category Chart -->
+                <HBox spacing="20" alignment="CENTER">
+                    <!-- Top Products Table -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="TOP SẢN PHẨM BÁN CHẠY" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+                        <TableView fx:id="topProductTable" prefHeight="200">
+                            <columns>
+                                <TableColumn fx:id="colProductName" text="Sản phẩm" prefWidth="200"/>
+                                <TableColumn fx:id="colQuantity" text="Số lượng" prefWidth="100"/>
+                                <TableColumn fx:id="colRevenue" text="Doanh thu" prefWidth="150"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                    
+                    <!-- Category Chart -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="CƠ CẤU DOANH THU THEO DANH MỤC" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+                        <PieChart fx:id="categoryChart" prefHeight="200"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

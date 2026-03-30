@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HistoryController">
+    
+    <top>
+        <Label text="📜 LỊCH SỬ HÓA ĐƠN" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="15" bottom="10"/>
+            </BorderPane.margin>
+        </Label>
+    </top>
+    
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="10" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Filter -->
+            <HBox spacing="20" alignment="CENTER_LEFT">
+                <Label text="Từ ngày:"/>
+                <DatePicker fx:id="dpStartDate" prefWidth="150"/>
+                <Label text="Đến ngày:"/>
+                <DatePicker fx:id="dpEndDate" prefWidth="150"/>
+                <Label text="Trạng thái:"/>
+                <ComboBox fx:id="cbStatus" prefWidth="150"/>
+                <TextField fx:id="txtSearch" promptText="Tìm kiếm..." HBox.hgrow="ALWAYS"/>
+                <Button text="Tìm" onAction="#handleSearch" style="-fx-background-color: #3498db; -fx-text-fill: white;" prefWidth="80"/>
+                <Button text="Làm mới" onAction="#handleRefresh" prefWidth="80"/>
+            </HBox>
+            
+            <!-- Bill Table -->
+            <Label text="DANH SÁCH HÓA ĐƠN" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+            <TableView fx:id="billTable" prefHeight="250">
+                <columns>
+                    <TableColumn fx:id="colBillCode" text="Mã HD" prefWidth="150"/>
+                    <TableColumn fx:id="colTable" text="Bàn" prefWidth="50"/>
+                    <TableColumn fx:id="colCustomer" text="Khách hàng" prefWidth="150"/>
+                    <TableColumn fx:id="colTotal" text="Tổng tiền" prefWidth="120"/>
+                    <TableColumn fx:id="colPaymentMethod" text="PTTT" prefWidth="100"/>
+                    <TableColumn fx:id="colStatus" text="Trạng thái" prefWidth="100"/>
+                    <TableColumn fx:id="colDate" text="Ngày tạo" prefWidth="150"/>
+                </columns>
+            </TableView>
+            
+            <!-- Detail Table -->
+            <Label text="CHI TIẾT HÓA ĐƠN" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #e67e22;"/>
+            <Label fx:id="lblBillInfo" style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            <TableView fx:id="detailTable" prefHeight="150">
+                <columns>
+                    <TableColumn fx:id="colProductName" text="Sản phẩm" prefWidth="250"/>
+                    <TableColumn fx:id="colQuantity" text="SL" prefWidth="60"/>
+                    <TableColumn fx:id="colPrice" text="Đơn giá" prefWidth="120"/>
+                    <TableColumn fx:id="colSubtotal" text="Thành tiền" prefWidth="120"/>
+                </columns>
+            </TableView>
+            
+            <!-- Actions -->
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="👁️ Xem chi tiết" onAction="#handleViewDetails" style="-fx-background-color: #3498db; -fx-text-fill: white;" prefWidth="120"/>
+                <Button text="🖨️ In hóa đơn" onAction="#handlePrintBill" style="-fx-background-color: #27ae60; -fx-text-fill: white;" prefWidth="120"/>
+                <Button text="❌ Hủy hóa đơn" onAction="#handleCancelBill" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" prefWidth="120"/>
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>
